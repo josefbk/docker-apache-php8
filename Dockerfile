@@ -1,11 +1,11 @@
-FROM php:8.5.12-apache
+FROM php:8.5.13-apache
 
 RUN apt-get update && \
     apt-get install --no-install-recommends -y \
         mc \
         wget \
         curl \
-        apt-transport-https \
+        #apt-transport-https \
         ca-certificates git \
         libfreetype6-dev \
         libjpeg62-turbo-dev \
@@ -14,7 +14,7 @@ RUN apt-get update && \
         libpq-dev \
         cifs-utils \
         libicu-dev \
-    && docker-php-ext-install -j$(nproc) iconv \
+    #&& docker-php-ext-install -j$(nproc) iconv \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j$(nproc) gd \
     && apt clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
